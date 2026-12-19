@@ -1280,6 +1280,15 @@ struct ContentView: View {
         return "\(s.screen_width)×\(s.screen_height) · \(mode) · \(profileNote)"
     }
 
+    private var sectionMenu: some View {
+        Menu("Go to Section") {
+            Button("Display & Launch") { activeTab = .display }
+                .keyboardShortcut("1", modifiers: .command)
+            Button("Camera & Controls") { activeTab = .controls }
+                .keyboardShortcut("2", modifiers: .command)
+        }
+    }
+
     var body: some View {
         ZStack(alignment: .bottom) {
             Form {
@@ -1434,17 +1443,7 @@ struct ContentView: View {
             }
         }
         .toolbar {
-            ToolbarItem {
-                Menu {
-                    Button(LauncherTab.display.rawValue) { activeTab = .display }
-                        .keyboardShortcut("1", modifiers: .command)
-                    Button(LauncherTab.controls.rawValue) { activeTab = .controls }
-                        .keyboardShortcut("2", modifiers: .command)
-                } label: {
-                    Label("Go to Section", systemImage: "sidebar.left")
-                }
-                .help("Go to Section")
-            }
+            sectionMenu
             Menu("Reset") {
                 Button("Restore Recommended Defaults") { restoreDefaults() }
                 Button("Reset to Original Game Defaults") { restoreGameDefaults() }
