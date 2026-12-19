@@ -19,6 +19,12 @@
     <p>You need your own legitimate copy of Psychonauts. No copyrighted game files are included.</p>
   </description>
   <launchable type="desktop-id">io.github.coreydwillis.PsychonautsLauncher.desktop</launchable>
+  <screenshots>
+    <screenshot type="default">
+      <caption>Adjust resolution, gamma and graphics settings</caption>
+      <image type="source">https://raw.githubusercontent.com/coreydwillis/psychonauts-launcher/v0.9.9/packaging/linux.png</image>
+    </screenshot>
+  </screenshots>
   <branding>
     <color type="primary" scheme_preference="light">#dce9f7</color>
     <color type="primary" scheme_preference="dark">#1a3b6e</color>
