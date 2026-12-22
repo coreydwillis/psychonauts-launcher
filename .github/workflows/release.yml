@@ -13,7 +13,7 @@ jobs:
   linux:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Run unit tests
         run: python3 -m unittest discover -s tests -v
       - name: Install Flatpak, AppStream, CMake, and 32-bit C tools
@@ -65,7 +65,7 @@ jobs:
   macos:
     runs-on: macos-15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Run shared core tests
         run: python3 -m unittest discover -s tests -v
       - name: Build macOS SwiftUI .dmg
@@ -80,7 +80,7 @@ jobs:
   windows:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Run shared core tests
         run: python -m unittest discover -s tests -v
       - name: Build Windows Fluent launcher and Setup installer
