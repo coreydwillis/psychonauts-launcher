@@ -389,7 +389,8 @@ function PsyLauncherEntity(a, b)
     -- rAlertTrigger is set at the end of their setup.
     if e.rAlertTrigger then
       local safe = PsyLauncherOn("peaceful_predators")
-      PsyLauncherAnimalState(e, safe or PsyLauncherOn("peaceful_enemies"), safe)
+      -- PsyCoopDX sends "calm_predators" when enemies don't attack, and calms the others itself.
+      PsyLauncherAnimalState(e, safe or PsyLauncherOn("peaceful_enemies") or PsyLauncherOn("calm_predators"), safe)
     end
     return
   end
@@ -652,7 +653,7 @@ function PsyLauncherReadOptions()
     PsyLauncherEnemies = 1
     PsyLauncherScan = 1
   end
-  for i, name in {"peaceful_predators", "protect_animals", "fix_all", "fix_raz_lines", "fix_boyd_items",
+  for i, name in {"peaceful_predators", "calm_predators", "protect_animals", "fix_all", "fix_raz_lines", "fix_boyd_items",
                   "fix_fred_props", "fix_cleaver_fire"} do
     if PsyLauncherOn(name) then
       PsyLauncherScan = 1
