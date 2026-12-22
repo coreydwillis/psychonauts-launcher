@@ -179,7 +179,7 @@ static const char ONE_HIT[] =
 static const char CHANGE[] =
     "expect(squirrel.onPsiBlast == PsyLauncherIgnore and bear.bIsInvulnerable == 1, 'protected')\n"
     "function PsyLauncherBeforeChange(e) note('changing ' .. e.Type) end\n"
-    "PsyLauncherTweaks = ',peaceful_enemies,' PsyLauncherRun()\n"
+    "PsyLauncherTweaks = ',calm_predators,' PsyLauncherRun()\n"
     "expect(squirrel.onPsiBlast == die and squirrel.Telekinesis == 9 and not squirrel.ImmuneToMelee, 'a squirrel is put back')\n"
     "expect(not bear.bIsInvulnerable and bear.onPsiBlast == die and bear:checkMelee() == 0, 'a bear is calm but not safe')\n"
     "PsyLauncherTweaks = '' PsyLauncherRun() expect(bear:checkMelee() == 1, 'a bear is put back')\n"
