@@ -171,6 +171,14 @@ static const char ENEMIES_CHECK[] =
     "expect(physics[1] == -750 and physics[2] == 637.5 and physics[3] == 1200 and enhanced == 0, 'gravity and speed')\n"
     "expect(moves == 2 and raz.anim == 2 and raz.size == 0.55 and count('both sizes') == 0, 'speed and size')\n";
 
+static const char PUT_BACK[] =
+    "expect(physics[1] == -750 and raz.size == 0.55 and boss.speed == 6, 'changed')\n"
+    "PsyLauncherTweaks = '' PsyLauncherRun()\n"
+    "expect(physics[1] == -1500 and physics[2] == 500 and physics[3] == 600 and enhanced == 1 and moves == 1, 'gravity and speed are put back')\n"
+    "expect(raz.size == 1 and raz.anim == 1, 'size is put back')\n"
+    "expect(boss.speed == 4 and boss.anim == 1 and boss.modes.a.iChaseSpeedScale == 2, 'enemy speed is put back')\n"
+    "physics = {} raz.size = 9 PsyLauncherRun() expect(not physics[1] and raz.size == 9, 'and then left alone')\n";
+
 static const char ONE_HIT[] =
     "raz:adjustHealth(-1) expect(raz.health < 0, 'one hit') raz.health = 1 raz:adjustHealth(1) expect(raz.health == 2, 'healing works')\n"
     "expect(not scans, 'enemies are not looked at')\n";
@@ -254,6 +262,7 @@ int main(void) {
     scenario("harder hits", "damage_150", NULL,
              "raz:adjustHealth(-1) raz:adjustHealth(-1) expect(raz.health == 9, 'one and a half each')\n");
     scenario("changes during a level", "peaceful_predators,protect_animals", NULL, CHANGE);
+    scenario("body and enemies put back", "enemy_speed_150,gravity_50,player_speed_200,player_size_55", ENEMIES_BEFORE, PUT_BACK);
     scenario("unlocks", "unlock_powers,unlock_items", UNLOCK_BEFORE, UNLOCK);
     scenario("unlocks in a mind", "unlock_powers,unlock_items", MIND_BEFORE, MIND);
     scenario("multiplayer", "unlock_powers,unlock_items,unlimited_lives,protect_animals", "__psycoop_helpers_loaded = 1", MULTIPLAYER_CHECK);
