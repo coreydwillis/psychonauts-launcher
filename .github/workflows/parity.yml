@@ -33,6 +33,10 @@ jobs:
       - uses: actions/checkout@v4
       - name: Build native SwiftUI frontend
         run: ./platforms/macos/build.sh
+      - name: Check that the game's functions can be found by name
+        run: |
+          clang -Wall -Wextra -o "$RUNNER_TEMP/test_symbols" tests/native/test_symbols.c
+          "$RUNNER_TEMP/test_symbols"
       - name: Take a picture of each tab
         run: |
           app="platforms/macos/out/Psychonauts Launcher.app/Contents/MacOS/PsychonautsLauncher"
@@ -56,6 +60,10 @@ jobs:
         run: |
           python3 -m compileall -q psychonauts_launcher
           python3 -m unittest discover -s tests -v
+      - name: Check that the game's functions can be found by name
+        run: |
+          gcc -Wall -Wextra -o "$RUNNER_TEMP/test_symbols" tests/native/test_symbols.c -ldl
+          "$RUNNER_TEMP/test_symbols"
       - name: Get the Lua 4.0 source that the game is built on
         uses: actions/checkout@v4
         with:

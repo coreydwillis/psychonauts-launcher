@@ -29,6 +29,7 @@
 #include <unistd.h>
 #include <pthread.h>
 #include <time.h>
+#include "../shared/psysymbols.h"
 #include "../shared/psytweaks.h"
 
 #ifndef GL_TEXTURE_MAX_ANISOTROPY_EXT
@@ -603,13 +604,14 @@ static void apply_frame_enhancements(void *self_app) {
 }
 
 static void resolve_tweaks(void) {
-    sym_ScriptVM       = (void **)dlsym(RTLD_DEFAULT, "_ZN9EScriptVM12m_spScriptVME");
-    sym_GetGlobalState = (fn_GetGlobalState)dlsym(RTLD_DEFAULT, "_ZN9EScriptVM14GetGlobalStateEv");
-    g_lua.gettop    = (int (*)(void *))dlsym(RTLD_DEFAULT, "lua_gettop");
-    g_lua.settop    = (void (*)(void *, int))dlsym(RTLD_DEFAULT, "lua_settop");
-    g_lua.getglobal = (void (*)(void *, const char *))dlsym(RTLD_DEFAULT, "lua_getglobal");
-    g_lua.type      = (int (*)(void *, int))dlsym(RTLD_DEFAULT, "lua_type");
-    g_lua.dostring  = (int (*)(void *, const char *))dlsym(RTLD_DEFAULT, "lua_dostring");
+    if (!psytweaks_enabled()) return;
+    sym_ScriptVM       = (void **)psy_find_symbol("_ZN9EScriptVM12m_spScriptVME");
+    sym_GetGlobalState = (fn_GetGlobalState)psy_find_symbol("_ZN9EScriptVM14GetGlobalStateEv");
+    g_lua.gettop    = (int (*)(void *))psy_find_symbol("lua_gettop");
+    g_lua.settop    = (void (*)(void *, int))psy_find_symbol("lua_settop");
+    g_lua.getglobal = (void (*)(void *, const char *))psy_find_symbol("lua_getglobal");
+    g_lua.type      = (int (*)(void *, int))psy_find_symbol("lua_type");
+    g_lua.dostring  = (int (*)(void *, const char *))psy_find_symbol("lua_dostring");
 }
 
 /* Runs the tweaks about once a second. Only the main thread may use Lua, because the loading
@@ -993,6 +995,7 @@ static void psygraphics_init(void) {
     psytweaks_configure(getenv("PSY_TWEAKS"));
 
     sym_gGameApp = (void **)dlsym(RTLD_DEFAULT, "gGameApp");
+    if (!sym_gGameApp && psytweaks_enabled()) sym_gGameApp = (void **)psy_find_symbol("gGameApp");
     if (!sym_gGameApp) {
         g_is_psychonauts = 0;
         return;

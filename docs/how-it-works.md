@@ -169,7 +169,7 @@ The launcher passes the names of what's turned on as `PSY_TWEAKS`, separated by 
 
 In multiplayer the script does nothing, because the host picks the rules in PsyCoopDX.
 
-On Windows, the library finds the game's Lua functions by their code. If it can't find them, `psygraphics.log` says `lua=0`, and these options have no effect.
+The library finds the game's Lua functions by name on Linux and macOS, and by their code on Windows. If it can't find them, `psygraphics.log` says `lua=0`, and these options have no effect.
 
 ## Compatibility Fixes
 
