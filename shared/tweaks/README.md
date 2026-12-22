@@ -12,7 +12,7 @@ The launcher (single player) and PsyCoopDX (multiplayer) have the same cheats, g
 An option, cheat or fix goes into both apps. A repair to one goes here, so both get it.
 
 1. Change `tweaks.lua` and `options.json` in [psychonauts-launcher](https://github.com/coreydwillis/psychonauts-launcher), and add the option to the launcher on Windows, Linux and macOS. The tests fail if one is missing.
-2. PsyCoopDX copies this folder with `python3 scripts/sync_tweaks.py`. A daily workflow also does this and opens a pull request.
+2. Copy this folder into PsyCoopDX and run `python3 scripts/sync_tweaks.py` there.
 3. Add the option to PsyCoopDX's host rules. Its tests fail until every option in `options.json` is there.
 
 A new fix needs no new option in PsyCoopDX, because its **Fix Known Bugs** turns on all of them.
@@ -24,4 +24,4 @@ A new fix needs no new option in PsyCoopDX, because its **Fix Known Bugs** turns
 - `separate` says why PsyCoopDX has its own code for an option. A repair to one of these has to be made in both places.
 - `multiplayer_only` lists the rules that the launcher doesn't have, and why.
 
-Only put things here that both apps use.
+Only put things here that both apps use. The folder has its own [MIT licence](LICENSE).

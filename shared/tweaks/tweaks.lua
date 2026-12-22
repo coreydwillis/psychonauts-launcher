@@ -561,11 +561,13 @@ function PsyLauncherBody(raz, level)
     return
   end
   local gravity, speed = PsyLauncherNumber("gravity", 100), PsyLauncherNumber("player_speed", 100)
-  if gravity ~= 100 or speed ~= 100 then
+  if gravity ~= 100 or speed ~= 100 or PsyLauncherPhysicsOn == 1 then
+    PsyLauncherPhysicsOn = (gravity ~= 100 or speed ~= 100) and 1 or 0
     PsyLauncherPhysics(raz, gravity, speed)
   end
   local size = PsyLauncherNumber("player_size", 100)
-  if size ~= 100 then
+  if size ~= 100 or PsyLauncherSizeOn == 1 then
+    PsyLauncherSizeOn = size ~= 100 and 1 or 0
     PsyLauncherSize(raz, size / 100)
   end
 end
@@ -647,7 +649,8 @@ function PsyLauncherReadOptions()
   -- The last list may have changed something that has to be put back.
   PsyLauncherScan = PsyLauncherRead and 1 or 0
   PsyLauncherRead = PsyLauncherTweaks
-  PsyLauncherEnemies = 0
+  -- Stays 1 for the rest of the level, so that enemies are put back when it's turned off.
+  PsyLauncherEnemies = PsyLauncherEnemies or 0
   if PsyLauncherOn("peaceful_enemies") or PsyLauncherNumber("enemy_health", 100) ~= 100 or
      PsyLauncherNumber("enemy_speed", 100) ~= 100 then
     PsyLauncherEnemies = 1
