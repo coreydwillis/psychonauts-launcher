@@ -1571,6 +1571,10 @@ class PsychonautsWindow(Adw.ApplicationWindow):
         self.controls.apply_keyboard_preset("modern")
         self.controls.apply_gamepad_preset("modern")
         sync_fixes_from_controls(self.fixes, self.controls)
+        self.cfg["video_driver"] = "auto"
+        self.cfg["use_gamescope"] = True
+        self.cfg["extra_args"] = ""
+        self.cfg["multiplayer"] = False
         self.cfg["fixes"] = self.fixes.to_dict()
         self.cfg["controls"] = self.controls.to_dict()
         self.cfg["enhanced_graphics"] = self.enhanced_graphics.to_dict()
@@ -1632,8 +1636,10 @@ class PsychonautsWindow(Adw.ApplicationWindow):
             game_dir=gdir,
             controls=self.controls,
         )
-        if gdir and is_valid_game_dir(gdir) and self.has_system_openal:
-            apply_linux_openal_fix(gdir, False, has_system_openal=True)
+        if gdir and is_valid_game_dir(gdir):
+            apply_controller_prompt_pack(gdir, self.controls.controller_prompts)
+            if self.has_system_openal:
+                apply_linux_openal_fix(gdir, False, has_system_openal=True)
         self._populate_ui()
         self.toast_overlay.add_toast(Adw.Toast.new("Reset all settings to game defaults"))
 

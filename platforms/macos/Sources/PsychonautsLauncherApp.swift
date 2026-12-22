@@ -2605,6 +2605,8 @@ struct ContentView: View {
             keyboard_bindings: ControlPresets.modernKeyboard,
             gamepad_bindings: ControlPresets.modernGamepad
         )
+        extraArgs = ""
+        multiplayer = false
         syncResolutionSelection()
         DispatchQueue.main.async {
             isLoading = false
