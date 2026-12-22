@@ -151,7 +151,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "test-$GITHUB_RUN_NUMBER" files/* \
+          gh release create "test-$GITHUB_RUN_NUMBER.$GITHUB_RUN_ATTEMPT" files/* \
             --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --draft --prerelease \
-            --title "Test build $GITHUB_RUN_NUMBER" \
+            --title "Test build $GITHUB_RUN_NUMBER.$GITHUB_RUN_ATTEMPT" \
             --notes "For testing only. Don't publish this draft. Built from $GITHUB_SHA."
