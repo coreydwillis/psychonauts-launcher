@@ -1173,6 +1173,8 @@ namespace PsychonautsLauncher
             tgHighDpi.Checked = true;
             tgCompatMode.Checked = false;
             tgLimitCpu.Checked = false;
+            tbExtraArgs.Text = "";
+            tgMultiplayer.Checked = false;
             loading = false;
             SaveImmediate();
             statusLabel.Text = "Reset all settings to recommended.";
