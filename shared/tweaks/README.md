@@ -24,4 +24,4 @@ A new fix needs no new option in PsyCoopDX, because its **Fix Known Bugs** turns
 - `separate` says why PsyCoopDX has its own code for an option. A repair to one of these has to be made in both places.
 - `multiplayer_only` lists the rules that the launcher doesn't have, and why.
 
-Only put things here that both apps use. The folder has its own [MIT licence](LICENSE).
+Only put things here that both apps use.
