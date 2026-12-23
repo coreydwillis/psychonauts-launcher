@@ -22,6 +22,9 @@
   <a href="docs/README.md">Full Documentation</a>
 </p>
 
+> [!IMPORTANT]
+> This project has moved. Psychonauts Launcher is now part of **[Brain Tumbler](https://github.com/coreydwillis/brain-tumbler)**, one app for single player and multiplayer. Report problems and follow new work there. The releases here stay available, but there won't be new ones.
+
 ---
 
 ## What Is This?
@@ -38,7 +41,7 @@
 - **Make it look better.** Push draw distance and object detail (LOD) further, adjust fog, widen the gameplay field of view, sharpen textures, add anisotropic filtering and anti-aliasing, and turn off bloom or motion blur on Windows, Linux, and macOS (plus HUD scaling and widescreen HUD fixes on Linux).
 - **Play your way.** Stop bears and cougars from attacking, protect the harmless animals, or use cheats to unlock every ability and item, take less damage, and never run out of lives or ammo. Change enemy health and speed, gravity, or Raz's speed and size.
 - **Fix bugs in the original game.** Turn on **Fix Known Bugs** on the **Fixes** tab, or pick the fixes one by one.
-- **Play online with friends.** Turn on **Play in Multiplayer** to start the [PsyCoopDX](https://github.com/coreydwillis/psycoopdx) multiplayer mod with the same settings. The launcher can download and install it for you.
+- **Play online with friends.** Turn on **Play in Multiplayer** to start the [PsyCoopDX](https://github.com/coreydwillis/brain-tumbler) multiplayer mod with the same settings. The launcher can download and install it for you.
 - **Fix common problems automatically.** It handles screen scaling issues on Windows, Retina and Steam Overlay crashes on Mac, and audio and fullscreen problems on Linux and Steam Deck.
 - **Stays up to date.** It tells you when a new version is out.
 
@@ -111,10 +114,10 @@ No. It updates the game's settings files (resolution, camera, and bindings) and 
 No. It's only for the original 2005 *Psychonauts*.
 
 **Can I play online with friends?**
-Yes, with **[PsyCoopDX](https://github.com/coreydwillis/psycoopdx)**, a free multiplayer mod for the original *Psychonauts*. See [Play Online](#play-online).
+Yes, with **[PsyCoopDX](https://github.com/coreydwillis/brain-tumbler)**, a free multiplayer mod for the original *Psychonauts*. See [Play Online](#play-online).
 
 **Something isn't working.**
-Please [open an issue](https://github.com/coreydwillis/psychonauts-launcher/issues). Tell us your computer type (Windows, Linux, Steam Deck, or Mac), whether you have the GOG or Steam version, and what happened.
+Please [open an issue](https://github.com/coreydwillis/brain-tumbler/issues). Tell us your computer type (Windows, Linux, Steam Deck, or Mac), whether you have the GOG or Steam version, and what happened.
 
 ## Documentation
 
