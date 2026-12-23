@@ -12,5 +12,5 @@
 
 ## Related Projects
 
-- [PsyCoopDX](https://github.com/coreydwillis/psycoopdx): online multiplayer for *Psychonauts*. The launcher can install and start it. See [Multiplayer and Nebula](how-it-works.md#multiplayer-and-nebula).
+- [PsyCoopDX](https://github.com/coreydwillis/brain-tumbler): online multiplayer for *Psychonauts*. The launcher can install and start it. See [Multiplayer and Nebula](how-it-works.md#multiplayer-and-nebula).
 - [Nebula](https://github.com/coreydwillis/nebula-gog): a GOG library app that installs and updates Psychonauts Launcher automatically.
