@@ -23,6 +23,8 @@ description: "Fix resolution, camera, controller and graphics problems in the or
   </div>
 </div>
 
+**This project has moved.** Psychonauts Launcher is now part of [Brain Tumbler](https://coreydwillis.github.io/brain-tumbler/), one app for single player and multiplayer. The releases here stay available, but there won't be new ones.
+
 ## What It Fixes
 
 | Problem | What the launcher does |
@@ -76,7 +78,7 @@ Always start the game from the launcher, because some fixes only apply that way.
 
 ## Play Online
 
-Turn on **Play in Multiplayer** and click **Play Multiplayer** to start [PsyCoopDX](https://coreydwillis.github.io/psycoopdx/), a free multiplayer mod, with the same settings. If it isn't installed, click **Install** below the switch.
+Turn on **Play in Multiplayer** and click **Play Multiplayer** to start [PsyCoopDX](https://coreydwillis.github.io/brain-tumbler/), a free multiplayer mod, with the same settings. If it isn't installed, click **Install** below the switch.
 
 ## FAQ
 
@@ -86,4 +88,4 @@ Turn on **Play in Multiplayer** and click **Play Multiplayer** to start [PsyCoop
 
 **Does it work with Psychonauts 2?** No, only the original 2005 game.
 
-**Something isn't working.** [Open an issue](https://github.com/coreydwillis/psychonauts-launcher/issues) and say which system you use, whether the game is from GOG or Steam, and what happened.
+**Something isn't working.** [Open an issue](https://github.com/coreydwillis/brain-tumbler/issues) and say which system you use, whether the game is from GOG or Steam, and what happened.
