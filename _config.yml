@@ -33,7 +33,7 @@ nav:
   - heading: "Related Projects"
     links:
       - name: "psycoopdx"
-        url: "https://coreydwillis.github.io/psycoopdx/"
+        url: "https://coreydwillis.github.io/brain-tumbler/"
       - name: "Nebula"
         url: "https://coreydwillis.github.io/nebula-gog/"
       - name: "Linux &amp; Bazzite Configs"
